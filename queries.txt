@@ -1,0 +1,11 @@
+# GitHub search queries run every day. {since30} = today minus 30 days.
+# Top results by stars are added to the snapshot.
+topic:ai-agents created:>{since30}
+topic:llm created:>{since30}
+topic:mcp created:>{since30}
+topic:evals created:>{since30}
+topic:llm-evaluation created:>{since30}
+topic:semantic-layer pushed:>{since30}
+topic:text-to-sql pushed:>{since30}
+topic:data-catalog pushed:>{since30}
+topic:knowledge-graph created:>{since30}
