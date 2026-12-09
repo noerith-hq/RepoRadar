@@ -1,0 +1,10 @@
+# Repos tracked by name (owner/repo), one per line.
+microsoft/FreeHand
+Kaelio/ktx
+chaw1/datakeel
+itsthecsguy/ratchet
+jackulau/coding.sh
+cube-js/cube
+Canner/WrenAI
+semantica-agi/semantica
+dbt-labs/metricflow

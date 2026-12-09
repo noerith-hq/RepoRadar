@@ -1,0 +1,27 @@
+name: daily snapshot
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 04:17 Asia/Ho_Chi_Minh
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: snapshot
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/snapshot.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots.jsonl
+          git diff --cached --quiet || git commit -m "snapshot $(date -u +%F)"
+          git push
