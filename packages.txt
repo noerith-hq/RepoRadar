@@ -1,0 +1,8 @@
+# Package of a tracked repo, for monthly downloads: owner/repo registry:name (registry: npm or pypi).
+# Add a line only when the package page links back to the repo.
+Kaelio/ktx npm:@kaelio/ktx
+chaw1/datakeel pypi:datakeel
+Canner/WrenAI pypi:wrenai
+semantica-agi/semantica pypi:semantica
+wrong-nebula/sculta npm:sculta-3d
+INK-Q/agy-fast npm:agy-fast

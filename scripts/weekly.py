@@ -29,7 +29,16 @@ for repo, snaps in by.items():
         else:
             gained, basis = round(now["stars"] / age * days), "estimate"
     fork = now["forks"] / now["stars"] if now["stars"] else 0
-    out.append((gained, repo, now["stars"], fork, basis))
-print(f"| Repo | Sao {days} ngày | Tổng sao | Fork % | Cách tính |\n|---|---|---|---|---|")
-for gained, repo, stars, fork, basis in sorted(out, reverse=True)[:25]:
-    print(f"| [{repo}](https://github.com/{repo}) | {gained} | {stars} | {fork:.1%} | {basis} |")
+    last = now.get("last_release_at")
+    idle = (dt.date.fromisoformat(today) - dt.date.fromisoformat(last[:10])).days if last else None
+    out.append((gained, repo, now["stars"], fork, basis, now.get("releases_30d"), idle,
+                now.get("release_downloads"), now.get("package_downloads_month")))
+
+
+def cell(value):
+    return "–" if value is None else value
+
+
+print(f"| Repo | Sao {days} ngày | Tổng sao | Fork % | Bản 30 ngày | Bản cuối (ngày trước) | Tải file release | Tải gói/tháng | Cách tính |\n" + "|---" * 9 + "|")
+for gained, repo, stars, fork, basis, *use in sorted(out, key=lambda o: o[:2], reverse=True)[:25]:
+    print(f"| [{repo}](https://github.com/{repo}) | {gained} | {stars} | {fork:.1%} | {" | ".join(str(cell(u)) for u in use)} | {basis} |")
