@@ -13,6 +13,8 @@ actually gaining stars this week instead of guessing from a single trending page
   for repos in `packages.txt`, npm or PyPI downloads in the last month. Registries count CI
   and bots too, so compare projects on the same registry only. Rows before these fields
   were added do not have them; `null` means the lookup failed or does not apply.
+- Search results with 50 or more stars and no fork at all are left out: that pattern points to
+  bought stars. Repos in `watchlist.txt` are always kept.
 - `python scripts/weekly.py 7` ranks repos by stars gained in the last 7 days
   from those snapshots.
 
