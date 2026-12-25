@@ -19,6 +19,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "snapshots.jsonl"
 PER_QUERY = int(os.environ.get("PER_QUERY", "15"))
+BOUGHT_STARS = 50  # a repo with this many stars and no fork at all most likely bought them
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 
@@ -102,6 +103,10 @@ def search(q, per_page):
     return data.get("items", [])
 
 
+def looks_bought(item):
+    return item["stargazers_count"] >= BOUGHT_STARS and item["forks_count"] == 0
+
+
 def lines(name):
     p = ROOT / name
     return [l.strip() for l in p.read_text().splitlines() if l.strip() and not l.startswith("#")]
@@ -139,7 +144,9 @@ def main():
             rows.setdefault(item["full_name"].lower(), row(item, today, "watchlist"))
     for q in lines("queries.txt"):
         q = q.replace("{since30}", since30)
-        for item in search(q, PER_QUERY):
+        # Ask for a full page, so that the repos left out do not use up the query's places.
+        kept = [item for item in search(q, 100) if not looks_bought(item)]
+        for item in kept[:PER_QUERY]:
             rows.setdefault(item["full_name"].lower(), row(item, today, q))
     new = [r for k, r in sorted(rows.items()) if k not in done]
     packages = {repo.lower(): package for repo, package in (l.split() for l in lines("packages.txt"))}
