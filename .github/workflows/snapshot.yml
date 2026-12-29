@@ -1,7 +1,7 @@
 name: daily snapshot
 on:
   schedule:
-    - cron: "17 21 * * *"   # 04:17 Asia/Ho_Chi_Minh
+    - cron: "17 17 * * *"   # 00:17 Asia/Ho_Chi_Minh; GitHub has started it about 4 hours late
   workflow_dispatch:
 permissions:
   contents: write

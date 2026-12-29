@@ -13,14 +13,15 @@ def item(name, stars, forks):
 
 
 class LooksBought(unittest.TestCase):
-    def test_many_stars_and_no_fork(self):
+    def test_many_stars_and_almost_no_forks(self):
         self.assertTrue(snapshot.looks_bought(item("a/b", 50, 0)))
         self.assertFalse(snapshot.looks_bought(item("a/b", 49, 0)))
-        self.assertFalse(snapshot.looks_bought(item("a/b", 5000, 1)))
+        self.assertTrue(snapshot.looks_bought(item("a/b", 2052, 1)))
+        self.assertFalse(snapshot.looks_bought(item("a/b", 200, 1)))
 
     def test_snapshot_fills_the_places_and_keeps_the_watchlist(self):
         found = {"repo:w/watched": [item("w/watched", 900, 0)],
-                 "topic:x": [item("a/bought", 300, 0), item("a/one", 200, 9), item("a/two", 100, 5), item("a/three", 90, 4)]}
+                 "topic:x": [item("a/bought", 300, 1), item("a/one", 200, 9), item("a/two", 100, 5), item("a/three", 90, 4)]}
         files = {"watchlist.txt": ["w/watched"], "queries.txt": ["topic:x"], "packages.txt": []}
         out = mock.MagicMock()
         out.exists.return_value = False
