@@ -15,11 +15,13 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "snapshots.jsonl"
 PER_QUERY = int(os.environ.get("PER_QUERY", "15"))
-BOUGHT_STARS = 50  # a repo with this many stars and no fork at all most likely bought them
+BOUGHT_STARS = 50  # a repo with this many stars and fewer than 1 fork per 200 stars most likely bought them
+ZONE = zoneinfo.ZoneInfo("Asia/Ho_Chi_Minh")  # a row's day; GitHub starts the scheduled run hours late, across midnight UTC
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 
@@ -104,7 +106,7 @@ def search(q, per_page):
 
 
 def looks_bought(item):
-    return item["stargazers_count"] >= BOUGHT_STARS and item["forks_count"] == 0
+    return item["stargazers_count"] >= BOUGHT_STARS and item["forks_count"] * 200 < item["stargazers_count"]
 
 
 def lines(name):
@@ -130,8 +132,9 @@ def row(item, today, source):
 
 
 def main():
-    today = dt.date.today().isoformat()
-    since30 = (dt.date.today() - dt.timedelta(days=30)).isoformat()
+    day = dt.datetime.now(ZONE).date()
+    today = day.isoformat()
+    since30 = (day - dt.timedelta(days=30)).isoformat()
     done = set()
     if OUT.exists():
         for l in OUT.read_text().splitlines():
